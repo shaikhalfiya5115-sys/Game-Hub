@@ -1,0 +1,96 @@
+body {
+  margin: 0;
+  background: linear-gradient(#111, #000);
+  color: white;
+  font-family: 'Segoe UI', Arial;
+  text-align: center;
+}
+/* THEMES */
+body.day { background: linear-gradient(#1bb3ef, #4facfe); }
+body.night { background: linear-gradient(#0f2027, #203a43); }
+body.desert { background: linear-gradient(#2e2ebc, #3840d4); }
+body.snow { background: linear-gradient(#d84ca0, #b3d9ff); }
+
+h1 { margin: 10px 0; }
+
+.uiPanel {
+  display: flex;
+  justify-content: space-around;
+  max-width: 500px;
+  margin: auto;
+  padding: 10px;
+  background: rgba(0,0,0,0.7);
+  border-radius: 10px;
+}
+
+.gameArea {
+  width: 400px;      /* ⬅ Increased width */
+  height: 650px;     /* ⬅ Increased height */
+  margin: 15px auto;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #00ff88;
+
+  background-size: cover;
+  border-radius: 15px;
+
+   background: #111;          /* 🔒 CONSTANT ROAD COLOR */
+  border: 3px solid #00ff88;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(0,255,136,0.4);
+}
+
+.line {
+  width: 10px;
+  height: 120px;
+  background: white;
+  position: absolute;
+  left: 195px;
+  opacity: 0.7;
+}
+
+.car, .enemy {
+  width: 60px;
+  height: 110px;
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+}
+
+.car {
+  bottom: 20px;
+  left: 170px;
+}
+
+.enemy {
+  top: -150px;
+}
+/* CAR SELECTION */
+.selectCar img {
+    width: 60px;
+    margin: 8px;
+    cursor: pointer;
+    border: 2px solid white;
+    border-radius: 6px;
+    transition: transform 0.2s;
+}
+.selectCar img:hover {
+    transform: scale(1.1);
+}
+
+
+.mobileControls button {
+  font-size: 30px;
+  margin: 10px;
+}
+
+.back-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: black;
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}

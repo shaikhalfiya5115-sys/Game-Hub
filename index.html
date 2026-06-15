@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎮 Ultimate Game Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="hub.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<audio id="bgMusic" loop src="assets/sounds/background.mp3"></audio>
+<button id="musicBtn" class="music-btn">🔊</button>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <h2>🎮 Ultimate Game Hub</h2>
+    <p class="subtitle">Login to continue</p>
+
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p class="hint">
+      User: <b>player</b> | Pass: <b>1234</b>
+    </p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app" id="app" style="display:none;">
+  <!-- 🔥 KEEP YOUR EXISTING CODE AS IT IS 🔥 -->
+
+<div class="app">
+
+  <header class="hero">
+    <h1>Ultimate Game Hub</h1>
+    <p>Play • Compete • Enjoy</p>
+    
+   <div class="theme-toggle d-flex justify-content-center gap-2 mt-3">
+
+  <button class="btn btn-outline-light btn-sm theme-btn"
+          onclick="setTheme('blue')"
+          title="Ocean Theme">
+    🌊
+  </button>
+
+  <button class="btn btn-outline-success btn-sm theme-btn"
+          onclick="setTheme('neon')"
+          title="Neon Theme">
+    🟢
+  </button>
+
+  <button class="btn btn-outline-warning btn-sm theme-btn"
+          onclick="setTheme('sunset')"
+          title="Sunset Theme">
+    🔥
+  </button>
+
+  <button class="btn btn-outline-secondary btn-sm theme-btn"
+          onclick="setTheme('retro')"
+          title="Retro Theme">
+    🎮
+  </button>
+
+</div>
+
+  </header>
+
+  <section class="profile">
+    <img src="assets/images/avatar1.png" alt="Avatar">
+    <input id="playerName" placeholder="Player Name">
+    <button onclick="saveProfile()">Save</button>
+    <button onclick="logout()" class="music-btn" style="right:80px;">🚪</button>
+
+  </section>
+
+  <section class="game-grid">
+
+    <div class="game-card" onclick="openGame('games/RP&S/rps.html')">
+      <span>🪨📄✂</span>
+      <h3>Rock Paper Scissors</h3>
+      <p>Adaptive AI</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/Car_racing/car.html')">
+      <span>🏎️</span>
+      <h3>Car Racing</h3>
+      <p>Arcade Speed</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/Candy_crush/candy.html')">
+      <span>🍬</span>
+      <h3>Candy Crush</h3>
+      <p>Match & Blast</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/Snake_game/snake.html')">
+      <span>🐍</span>
+      <h3>Snake Game</h3>
+      <p>Classic Retro</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/Tic_Tac_Toe/ttt.html')">
+      <span>❌⭕</span>
+      <h3>Tic Tac Toe</h3>
+      <p>Smart AI</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/Quiz_game/quiz.html')">
+      <span>🧠</span>
+      <h3>Quiz Game</h3>
+      <p>Test Knowledge</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/memory_game/memory.html')">
+      <span>🧩</span>
+      <h3>Memory Card</h3>
+      <p>Flip & Match</p>
+    </div>
+
+    <div class="game-card" onclick="openGame('games/whack_game/whack.html')">
+      <span>🔨🐹</span>
+      <h3>Whack-a-Mole</h3>
+      <p>Speed & Reflex</p>
+    </div>
+
+  </section>
+
+  <section class="leaderboard">
+    <h2>🏆 Leaderboard</h2>
+    <ul id="leaderList"></ul>
+  </section>
+
+  <footer>
+    <p>🚀 Final Year Project | Ultimate Game Hub</p>
+  </footer>
+
+</div>
+
+<script src="hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+body {
+  background: #0b132b;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.hole {
+  width: 100px;
+  height: 100px;
+  background: #1c2541;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+
+.hole.active {
+  background: #3a86ff;
+}
+
+.hole.bomb {
+  background: #780000;
+}
+
+.animal {
+  font-size: 40px;
+  line-height: 100px;
+}
+
+.back-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: black;
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.victory {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 999;
+}
+
+.hidden {
+  display: none;
+}

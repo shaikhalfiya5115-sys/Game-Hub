@@ -1,0 +1,62 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  margin: 0;
+}
+
+.theme-candy { background: radial-gradient(#fff0f5, #e6f7ff); }
+.theme-dark { background: #121212; color: white; }
+.theme-neon { background: #000; color: #39ff14; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(8, 70px);
+  gap: 2px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(8, 70px);
+  gap: 6px;
+}
+
+
+.game-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.candy {
+  width: 70px;
+  height: 70px;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.back-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: black;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.game-over {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}

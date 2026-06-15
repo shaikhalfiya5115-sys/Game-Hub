@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.game-container {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1 {
+  margin-bottom: 25px;
+}
+
+.hands {
+  display: flex;
+  justify-content: space-around;
+  margin: 30px 0;
+}
+
+.hand {
+  font-size: 90px;
+  transition: transform 0.3s ease;
+}
+
+.shake {
+  animation: shake 0.8s ease-in-out;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.result {
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.buttons button {
+  background: #ffcc00;
+  border: none;
+  padding: 12px 18px;
+  margin: 8px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.buttons button:hover {
+  background: #ffd633;
+  transform: scale(1.1);
+}
+.history {
+  margin-top: 20px;
+  max-height: 150px;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.15);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.history h3 {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.history ul {
+  list-style: none;
+  font-size: 14px;
+}
+
+.history li {
+  padding: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+.history-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #4cd137;
+  border: none;
+  border-radius: 15px;
+  color: #000;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.history-btn:hover {
+  background: #44bd32;
+  transform: scale(1.05);
+}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.back-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  background: black;
+  color: white;
+  padding: 8px 12px;
+  text-decoration: none;
+  border-radius: 6px;
+}

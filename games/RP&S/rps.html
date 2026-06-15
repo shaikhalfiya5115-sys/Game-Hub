@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Adaptive AI Rock Paper Scissors</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #141E30, #243B55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+.container {
+  background: rgba(0,0,0,0.55);
+  padding: 30px;
+  border-radius: 20px;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+.controls {
+  margin-bottom: 15px;
+}
+
+select {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}
+
+.score-panel {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 18px;
+}
+
+.hands {
+  display: flex;
+  justify-content: space-around;
+  font-size: 80px;
+  margin: 20px 0;
+}
+
+.hand {
+  transition: transform 0.3s;
+}
+
+.shake {
+  animation: shake 0.8s;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+  75% { transform: rotate(15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.result {
+  font-size: 22px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.win {
+  color: #00ff99;
+  text-shadow: 0 0 12px #00ff99;
+}
+
+.lose {
+  color: #ff7675;
+  text-shadow: 0 0 12px #ff7675;
+}
+
+.buttons button {
+  padding: 10px 18px;
+  margin: 6px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #fbc531;
+}
+
+.buttons button:hover {
+  transform: scale(1.15);
+}
+
+.reset {
+  margin-top: 10px;
+  background: #ff6b6b;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+<a href="index.html" class="back-btn">⬅ 🏠 Back to Hub</a>
+
+<div class="container">
+  <h1>Adaptive AI RPS</h1>
+
+  <div class="controls">
+    Difficulty:
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+  </div>
+
+  <div class="score-panel">
+    <span>Player: <b id="playerScore">0</b></span>
+    <span>Computer: <b id="computerScore">0</b></span>
+  </div>
+
+  <div class="hands">
+    <div id="playerHand" class="hand">✊</div>
+    <div id="computerHand" class="hand">✊</div>
+  </div>
+  <button id="historyBtn" class="history-btn">
+  View Move History
+</button>
+<div class="history" id="historyBox" style="display: none;">
+  <h3>Move History</h3>
+  <ul id="historyList"></ul>
+</div>
+
+  <div id="result" class="result">Choose your move</div>
+
+  <div class="buttons">
+    <button onclick="playGame('rock')">Rock ✊</button>
+    <button onclick="playGame('paper')">Paper ✋</button>
+    <button onclick="playGame('scissors')">Scissors ✌️</button>
+  </div>
+
+  <button class="reset" onclick="resetGame()">Reset Data</button>
+</div>
+
+
+<script>
+const choices = ["rock", "paper", "scissors"];
+const emoji = { rock:"✊", paper:"✋", scissors:"✌️" };
+
+let playerScore = Number(localStorage.getItem("playerScore")) || 0;
+let computerScore = Number(localStorage.getItem("computerScore")) || 0;
+let playerHistory = JSON.parse(localStorage.getItem("playerHistory")) || [];
+
+const playerHand = document.getElementById("playerHand");
+const computerHand = document.getElementById("computerHand");
+const resultText = document.getElementById("result");
+
+document.getElementById("playerScore").textContent = playerScore;
+document.getElementById("computerScore").textContent = computerScore;
+
+function playGame(playerChoice) {
+  const difficulty = document.getElementById("difficulty").value;
+
+  playerHistory.push(playerChoice);
+  if (playerHistory.length > 10) playerHistory.shift();
+
+  const computerChoice = getComputerChoice(difficulty);
+
+  playerHand.classList.add("shake");
+  computerHand.classList.add("shake");
+
+  setTimeout(() => {
+    playerHand.classList.remove("shake");
+    computerHand.classList.remove("shake");
+
+    playerHand.textContent = emoji[playerChoice];
+    computerHand.textContent = emoji[computerChoice];
+
+    determineWinner(playerChoice, computerChoice);
+    saveData();
+  }, 800);
+}
+
+function getComputerChoice(level) {
+  if (level === "easy") return randomChoice();
+  if (level === "medium")
+    return Math.random() < 0.6 ? counterMove(mostFrequentMove()) : randomChoice();
+  return counterMove(mostFrequentMove());
+}
+
+function mostFrequentMove() {
+  if (playerHistory.length === 0) return randomChoice();
+  const count = { rock:0, paper:0, scissors:0 };
+  playerHistory.forEach(m => count[m]++);
+  return Object.keys(count).reduce((a,b)=>count[a]>count[b]?a:b);
+}
+
+function counterMove(move) {
+  if (move === "rock") return "paper";
+  if (move === "paper") return "scissors";
+  return "rock";
+}
+
+function randomChoice() {
+  return choices[Math.floor(Math.random()*3)];
+}
+
+function determineWinner(player, computer) {
+  resultText.className = "result";
+
+  if (player === computer) {
+    resultText.textContent = "😐 Draw!";
+  }
+  else if (
+    (player==="rock" && computer==="scissors") ||
+    (player==="paper" && computer==="rock") ||
+    (player==="scissors" && computer==="paper")
+  ) {
+    resultText.textContent = "🎉 You Win!";
+    resultText.classList.add("win");
+    playerScore++;
+    document.getElementById("playerScore").textContent = playerScore;
+    confetti();
+  }
+  else {
+    resultText.textContent = "😢 Computer Wins!";
+    resultText.classList.add("lose");
+    computerScore++;
+    document.getElementById("computerScore").textContent = computerScore;
+  }
+}
+
+function saveData() {
+  localStorage.setItem("playerScore", playerScore);
+  localStorage.setItem("computerScore", computerScore);
+  localStorage.setItem("playerHistory", JSON.stringify(playerHistory));
+}
+
+function resetGame() {
+    historyList.innerHTML = "";
+historyBox.style.display = "none";
+historyBtn.textContent = "View Move History";
+round = 1;
+  playerScore = 0;
+  computerScore = 0;
+  playerHistory = [];
+  saveData();
+  document.getElementById("playerScore").textContent = 0;
+  document.getElementById("computerScore").textContent = 0;
+  resultText.textContent = "Game Reset!";
+}
+const historyBtn = document.getElementById("historyBtn");
+const historyBox = document.getElementById("historyBox");
+
+historyBtn.addEventListener("click", () => {
+  if (historyBox.style.display === "none") {
+    historyBox.style.display = "block";
+    historyBtn.textContent = "Hide Move History";
+  } else {
+    historyBox.style.display = "none";
+    historyBtn.textContent = "View Move History";
+  }
+});
+
+</script>
+
+</body>
+</html>

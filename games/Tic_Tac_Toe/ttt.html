@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe Pro</title>
+    <link rel="stylesheet" href="ttt.css">
+    <a href="index.html" class="back-btn">⬅ 🏠 Back to Hub</a>
+
+</head>
+<body class="night">
+
+<h1>❌ Tic Tac Toe ⭕</h1>
+
+<div id="startModal" class="modal">
+    <h2>Choose Your Symbol</h2>
+    <button onclick="choosePlayer('X')">❌ X</button>
+    <button onclick="choosePlayer('O')">⭕ O</button>
+</div>
+<div class="difficulty-levels">
+    <h3>Choose Difficulty</h3>
+    <button onclick="setLevel('easy')">🟢 Easy</button>
+    <button onclick="setLevel('medium')">🟡 Medium</button>
+    <button onclick="setLevel('hard')">🔴 Hard</button>
+</div>
+
+
+<div class="top-controls">
+    <button onclick="toggleTheme()">🌙 Day / Night</button>
+</div>
+
+<div class="scoreboard">
+    <span id="xLabel">❌ X: <span id="xScore">0</span></span> |
+    <span id="oLabel">⭕ O: <span id="oScore">0</span></span> |
+    🤝 Draws: <span id="drawScore">0</span>
+</div>
+
+<div class="game-modes">
+    <button onclick="setGameMode('timed')">⏱️ Timed Match</button>
+    <button onclick="setGameMode('score')">🏆 Score Challenge</button>
+</div>
+
+<div id="gameBoard"></div>
+
+<p id="status">Player X's Turn</p>
+<p id="timer">⏱️ Time: 10</p>
+
+<div class="controls">
+    <button onclick="startMove()">↩️ start</button>
+    <button onclick="undoMove()">↩️ Undo</button>
+    <button onclick="redoMove()">↪️ Redo</button>
+    <button onclick="resetGame()">🔄 Reset</button>
+</div>
+
+<!-- Sounds -->
+<audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3"></audio>
+<audio id="winSound" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3"></audio>
+<audio id="drawSound" src="https://www.soundjay.com/button/sounds/button-10.mp3"></audio>
+
+<script src="ttt.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e3c72, #0f2027);
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 1200px;
+  padding: 30px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px cyan;
+}
+
+.hero p {
+  opacity: 0.8;
+}
+.theme-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 18px;
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  font-size: 22px;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.profile {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.profile img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+}
+
+.profile input {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+
+.profile button {
+  background: cyan;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 260px);
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .game-grid { grid-template-columns: repeat(3, 260px); }
+}
+@media (max-width: 900px) {
+  .game-grid { grid-template-columns: repeat(2, 260px); }
+}
+@media (max-width: 600px) {
+  .game-grid { grid-template-columns: repeat(1, 260px); }
+}
+
+.game-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  padding: 28px;
+  border-radius: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.game-card span {
+  font-size: 52px;
+}
+
+.game-card h3 {
+  margin-top: 10px;
+}
+
+.game-card p {
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.game-card:hover {
+  transform: translateY(-10px) scale(1.06);
+  box-shadow: 0 0 25px rgba(0,255,255,0.6);
+}
+
+.leaderboard {
+  margin-top: 40px;
+  background: rgba(255,255,255,0.12);
+  padding: 25px;
+  border-radius: 22px;
+}
+
+.leaderboard ul {
+  list-style: none;
+}
+
+.leaderboard li {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  opacity: 0.7;
+}
+body.blue {
+  background: radial-gradient(circle at top, #1e3c72, #0f2027);
+}
+
+body.neon {
+  background: radial-gradient(circle, #0f5132, #000);
+}
+
+body.sunset {
+  background: radial-gradient(circle, #ff512f, #1a1a1a);
+}
+
+body.retro {
+  background: radial-gradient(circle, #3b2f2f, #000);
+}
+/* LOGIN SCREEN */
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.login-card {
+  width: 420px;
+  padding: 45px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  animation: popIn 0.6s ease;
+}
+
+.login-card h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.login-card .subtitle {
+  opacity: 0.8;
+  margin-bottom: 25px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+  border: none;
+  font-size: 16px;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, cyan, #4facfe);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,255,255,0.5);
+}
+
+.login-card .hint {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Animation */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
